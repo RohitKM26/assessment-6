@@ -5,6 +5,7 @@ import { FiArrowRight, FiUser, FiClock } from 'react-icons/fi';
 import { FaWallet, FaStore, FaMoneyBillWave, FaExchangeAlt, FaChartLine, FaLock, FaUserCog, FaCoins } from 'react-icons/fa';
 import { SiEthereum } from 'react-icons/si';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
+import WalletButton from '../components/wallet/WalletButton';
 
 function Home() {
   const [openSections, setOpenSections] = useState({});
@@ -213,9 +214,9 @@ function Home() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-12 md:space-y-16">
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[420px] sm:min-h-[480px] md:h-[600px] flex items-center justify-center overflow-hidden py-12 md:py-0">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80"
@@ -225,9 +226,9 @@ function Home() {
           <div className="absolute inset-0 glass-hero" />
         </div>
 
-        <div className="relative container text-center text-white space-y-8">
+        <div className="relative container text-center text-white space-y-6 sm:space-y-8">
           <motion.div
-            className="glass-section p-8 md:p-12 max-w-4xl mx-auto bg-sapphire-900/50 backdrop-blur-lg border border-white/20"
+            className="glass-section p-6 sm:p-8 md:p-12 max-w-4xl mx-auto bg-sapphire-900/50 backdrop-blur-lg border border-white/20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -241,7 +242,7 @@ function Home() {
               Invest and Trade in Real Estate with Cryptocurrency
             </motion.h1>
             <motion.p
-              className="text-xl max-w-2xl mx-auto text-white/90 drop-shadow-md"
+              className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto text-white/90 drop-shadow-md"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -254,7 +255,7 @@ function Home() {
       {/* Investment Steps */}
       <section className="container">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4 text-sapphire-800">Start Investing in Minutes</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-sapphire-800">Start Investing in Minutes</h2>
           <p className="text-platinum-600">Your journey to crypto-powered real estate investment</p>
         </div>
 
@@ -286,7 +287,7 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-br from-sapphire-900/50 to-transparent"></div>
         <div className="container relative">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">How GoldenProp Works</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">How GoldenProp Works</h2>
             <p className="text-sapphire-200">Understanding our tokenized real estate platform</p>
           </div>
 
@@ -314,7 +315,7 @@ function Home() {
       {/* Featured Properties */}
       <section className="container">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4 text-sapphire-800">Featured Investment Opportunities</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-sapphire-800">Featured Investment Opportunities</h2>
           <p className="text-platinum-600">Curated properties with verified returns and immediate tokenization</p>
         </div>
 
@@ -342,13 +343,13 @@ function Home() {
                 <h3 className="text-xl font-semibold mb-2 text-sapphire-800">{property.title}</h3>
                 <p className="text-platinum-600 mb-4">{property.location}</p>
 
-                <div className="flex justify-between items-center mb-4">
-                  <div>
+                <div className="flex flex-wrap justify-between items-start gap-2 mb-4">
+                  <div className="min-w-0">
                     <p className="text-sm text-platinum-500">Price</p>
-                    <p className="font-semibold text-sapphire-800">${property.price.usd.toLocaleString()}</p>
+                    <p className="font-semibold text-sapphire-800 break-words">${property.price.usd.toLocaleString()}</p>
                     <p className="text-sm text-primary-600">{property.price.eth} ETH</p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right min-w-0">
                     <p className="text-sm text-platinum-500">ROI</p>
                     <p className="font-semibold text-green-600">{property.roi}</p>
                   </div>
@@ -386,7 +387,7 @@ function Home() {
       <section className="bg-gradient-to-br from-sapphire-50 to-platinum-100 pt-16">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4 text-sapphire-800">Why Choose GoldenProp</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-sapphire-800">Why Choose GoldenProp</h2>
             <p className="text-platinum-600">Experience the future of real estate investment</p>
           </div>
 
@@ -414,7 +415,7 @@ function Home() {
         <div className="glass-section bg-gradient-to-br from-primary-600 to-primary-700 p-8 md:p-12 text-white text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-transparent"></div>
           <div className="relative">
-            <h2 className="text-3xl font-bold mb-4">Ready to Start Investing?</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">Ready to Start Investing?</h2>
             <p className="text-lg mb-8 max-w-2xl mx-auto text-white/95 drop-shadow-sm">
               Join thousands of investors already earning passive income through tokenized real estate.
             </p>
@@ -425,25 +426,23 @@ function Home() {
               >
                 Browse Properties
               </Link>
-              <button
+              <WalletButton
                 className="btn bg-gradient-to-r from-primary-700 to-primary-800 hover:from-primary-800 hover:to-primary-900"
-              >
-                <FaWallet className="mr-2" />
-                Connect Wallet
-              </button>
+                label="Connect Wallet"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* Blog */}
-      <div className="container bg-white py-24">
+      <div className="container bg-white py-12 md:py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center max-w-3xl mx-auto mb-12"
         >
-          <h1 className="text-3xl font-bold mb-4">Latest Insights</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-4">Latest Insights</h1>
           <p className="text-secondary-600">
             Stay informed with our latest articles and market analysis
           </p>
@@ -499,7 +498,7 @@ function Home() {
           className="max-w-3xl mx-auto"
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">Frequently Asked Questions</h2>
             <p className="text-secondary-600">Find answers to common questions about our platform, cryptocurrency payments, and real estate investment.</p>
           </div>
           <div className="space-y-8">
@@ -507,16 +506,16 @@ function Home() {
               <div key={sectionIndex} className="bg-white rounded-lg shadow-md overflow-hidden">
                 <div className="divide-y divide-secondary-100">
                   {section.questions.map((item, questionIndex) => (
-                    <div key={questionIndex} className="p-6">
+                    <div key={questionIndex} className="p-4 sm:p-6">
                       <button
-                        className="w-full flex justify-between items-center text-left"
+                        className="w-full flex justify-between items-start gap-3 text-left"
                         onClick={() => toggleSection(section.title, questionIndex)}
                       >
-                        <span className="font-medium">{item.question}</span>
+                        <span className="font-medium pr-2">{item.question}</span>
                         {openSections[`${section.title}-${questionIndex}`] ? (
-                          <FiChevronUp className="flex-shrink-0 ml-4" />
+                          <FiChevronUp className="flex-shrink-0 mt-1" />
                         ) : (
-                          <FiChevronDown className="flex-shrink-0 ml-4" />
+                          <FiChevronDown className="flex-shrink-0 mt-1" />
                         )}
                       </button>
                       <AnimatePresence>
@@ -548,7 +547,7 @@ function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
             <div>
-              <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
                 Join Our Community
               </h2>
               <p className="mt-4 text-lg text-primary-100">
